@@ -64,7 +64,26 @@ resetOffsetByTimestamp
 
 ### consumer
 重点来了，最重要的两个两个包之一。
+
 先看看有几个包，有listener，rebalance，store。还好不是很多。我就顺着往下看了
-com.alibaba.rocketmq.client.consumer.listener
-里面的ConsumeConcurrentlyContext 这个类
+* consumer包内部
+  AllocateMessageQueueStrategy是用来平衡consumer收到消息的算法接口，典型的strategy模式。具体算法后面会讲到
+  
+  DefaultMQPullConsumer 最重要的类，默认消费者。里面封装了DefaultMQPullConsumerImpl 这个对象。注意类默认的消息策略是AllocateMessageQueueAveragely。既然讲到这里了，就顺便说一说DefaultMQPullConsumerImpl 这个对象。
+
+这个对象开始阅读的方法是start方法。这个方法中包含了consumer最重要的内容。把这块看懂了，基本上consumer就看懂一半了。
+
+
+
+
+*  com.alibaba.rocketmq.client.consumer.listener
+这个包里面主要是MessageListner相关的东西，分为并发消费和顺序消费两种。
+MessageListener是基础接口，MessageListenerConcurrently和MessageListenerOrderly是他的两个继承接口
+剩下的东西，都是这个接口中需要的一些辅助类，比如context，status等。
+
+* com.alibaba.rocketmq.client.consumer.rebalance
+这下面是四个类，都实现了AllocateMessageQueueStrategy 这个接口，看了看典型的strategy模式
+这个包里面的几个类是具体的算法实现。
+
+
 
