@@ -36,3 +36,5 @@ com.alibaba.rocketmq.tools.admin这个包里面的MQAdminExt是个接口？但�
 
 然后是初始化各种命令，参考initCommand 方法。
 典型的command模式！done！
+### SubCommand
+就是个接口。定义了命令的名称、描述、构造Options（这个是build模式），execute方法（典型的cmd模式）
