@@ -38,3 +38,11 @@ com.alibaba.rocketmq.tools.admin这个包里面的MQAdminExt是个接口？但�
 典型的command模式！done！
 ### SubCommand
 就是个接口。定义了命令的名称、描述、构造Options（这个是build模式），execute方法（典型的cmd模式）
+这些subcommand中使用的，都是之前咱们提到的DefaultMQAdminExt中的方法。
+
+总结：这个项目比较简单。
+最重要的几个类：
+1. DefaultMQAdminExtImpl
+2. MQAdminStartup
+3. SubCommand 接口
+4. 各个具体SubCommand的实现（太多了，自己看吧，简直就是对mq的花式吊打） 
