@@ -14,3 +14,24 @@
 
 十分钟过后，撞墙了。这特么是个类库啊从哪里下手呢？
 没办法已经答应你们要讲client了。硬着头皮讲吧，因为是盲人摸象，所以讲的乱大家不要拍我（画外音：好像你丫其他的就讲得好似的）
+
+好吧，没办法，硬着头皮讲吧。
+下面，我按照包的名称讲
+先讲com.alibaba.rocketmq.client包下面的
+### com.alibaba.rocketmq.client
+1. ClientConfig
+就是一个配置类，里面需要配置nameserveraddress，clientip，实例名称，可以用于做callback的线程。
+有几个默认的值比较重要
+
+      * pollNameServerInteval  默认是30000毫秒，看名称意思是从nameserver进行访问的间隔时间。被用在com.alibaba.rocketmq.client.impl.factory.MQClientInstance 这个类中，用于生产实例！
+
+      * heartbeatBrokerInterval 默认也是30000毫秒，从名称上推敲，应该是保证到broker心跳的时间间隔。30秒一次。
+
+      * persistConsumerOffsetInterval 看用法貌似是消费者重新计算offset的时间间隔，默认是5秒
+
+翻看相关代码的时候，发现pull/push 的consumer都使用了这个。也就是说，这两种consumer对会对offset进行记录。
+而记录的方式分为记录到本地文件，和远程地址两种。等讲到的时候再讲，要是忘了，你们提醒我哦。
+
+### com.alibaba.rocketmq.client.admin
+里面只有一个接口，MQAdminExtInner 这个只有在client中用过的。应该是一个标记型接口。
+
