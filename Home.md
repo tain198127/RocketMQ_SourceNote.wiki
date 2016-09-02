@@ -23,3 +23,13 @@ com.alibaba.rocketmq.tools.admin这个包里面的MQAdminExt是个接口？但�
 
 2. 那不用说了shutdown()也是调用的client的shudown。
 后面的自己看吧，简直就是client的花式吊打经典案例。
+
+## com.alibaba.rocketmq.tools.admin.api
+没啥可说的，就是一个bean和一个枚举。拜了个拜
+## 说说com.alibaba.rocketmq.tools.command
+这个项目的启动类是MQAdminStartup 
+### MQAdminStartup
+注意！rocketmq启动的时候，会检测fastjson的版本！
+注意！rocketmq启动的时候，会检测fastjson的版本！
+注意！rocketmq启动的时候，会检测fastjson的版本！
+重要的事情重复三遍
