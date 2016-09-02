@@ -19,3 +19,7 @@ com.alibaba.rocketmq.tools.admin这个包里面的MQAdminExt是个接口？但�
 启动时如果是CREATE_JUST
 那么会检查系统变量 rocketmq.client.name 如果这个系统变量名称是DEFAULT，代码就会生成一个PID给instancename。
 然后把自己作为一个client注册到MQClientManager中去。可能是为了方便管理吧。也对tools也是一种特殊的客户端。
+然后是调用client的start()？看到这里我了然了。原来tools是client的一种实例。
+
+2. 那不用说了shutdown()也是调用的client的shudown。
+后面的自己看吧，简直就是client的花式吊打经典案例。
