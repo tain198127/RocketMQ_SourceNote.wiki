@@ -31,10 +31,20 @@ OK，开始。 因为我没有在rocketmq团队中工作过，只好以一个使
 
       * heartbeatBrokerInterval 默认也是30000毫秒，从名称上推敲，应该是保证到broker心跳的时间间隔。30秒一次。
 
-      * persistConsumerOffsetInterval 看用法貌似是消费者重新计算offset的时间间隔，默认是5秒
-
-翻看相关代码的时候，发现pull/push 的consumer都使用了这个。也就是说，这两种consumer对会对offset进行记录。
+      * persistConsumerOffsetInterval 看用法貌似是消费者重新计算offset的时间间隔，默认是5秒。翻看相关代码的时候，发现pull/push 的consumer都使用了这个。也就是说，这两种consumer对会对offset进行记录。
 而记录的方式分为记录到本地文件，和远程地址两种。等讲到的时候再讲，要是忘了，你们提醒我哦。
+
+这里顺便讲一下clientid的规律，就是client的ip+@+实例名称。
+看看他们的源码
+` StringBuilder sb = new StringBuilder();
+        sb.append(this.getClientIP());
+
+        sb.append("@");
+        sb.append(this.getInstanceName());
+
+        return sb.toString();
+`
+呵呵，原来阿里的员工也写sb，记得在海关总署的时候，当时带我的高架，在codereview的时候，说，在代码中别骂人，这是道义。哎，现在的人啊。
 
 ### com.alibaba.rocketmq.client.admin
 里面只有一个接口，MQAdminExtInner 这个只有在client中用过的。应该是一个标记型接口。
