@@ -36,14 +36,14 @@ OK，开始。 因为我没有在rocketmq团队中工作过，只好以一个使
 
 这里顺便讲一下clientid的规律，就是client的ip+@+实例名称。
 看看他们的源码
-` StringBuilder sb = new StringBuilder();
-        sb.append(this.getClientIP());
+` StringBuilder sb = new StringBuilder();`
+        `sb.append(this.getClientIP());`
 
-        sb.append("@");
-        sb.append(this.getInstanceName());
+        `sb.append("@");`
+        `sb.append(this.getInstanceName());`
 
-        return sb.toString();
-`
+        `return sb.toString();`
+
 呵呵，原来阿里的员工也写sb，记得在海关总署的时候，当时带我的高架，在codereview的时候，说，在代码中别骂人，这是道义。哎，现在的人啊。
 
 ### com.alibaba.rocketmq.client.admin
