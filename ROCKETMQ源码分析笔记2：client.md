@@ -46,6 +46,16 @@ OK，开始。 因为我没有在rocketmq团队中工作过，只好以一个使
 
 呵呵，原来阿里的员工也写sb，记得在海关总署的时候，当时带我的高架，在codereview的时候，说，在代码中别骂人，这是道义。哎，现在的人啊。
 
+剩下的方法就是重置配置啊，克隆啊这些什么的。对，这个类还重写了toString 方法，想看config信息的，直接tostring就ok了。
+
+2. MQAdmin
+就是个接口，之前在讲tools的时候讲过了。主要是创建话题，查找offset，以及查找消息的一类东西。
+
+3. MQHelper 
+工具类
+就两个方法
+resetOffsetByTimestamp
+resetOffsetByTimestamp
 ### com.alibaba.rocketmq.client.admin
 里面只有一个接口，MQAdminExtInner 这个只有在client中用过的。应该是一个标记型接口。
 
