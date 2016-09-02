@@ -75,7 +75,11 @@ resetOffsetByTimestamp
 
   4. MessageQueueListener 消息队列发生变化的时候的listener。
 
-这个对象开始阅读的方法是start方法。这个方法中包含了consumer最重要的内容。把这块看懂了，基本上consumer就看懂一半了。
+  5. MQConsumer 是消费者的接口，主要是延时消费和获取订阅消息的功能。
+
+  6. MQPullConsumerScheduleService 是拉消息的后台线程service，从start方法开始看。其中
+`this.defaultMQPullConsumer.setMessageQueueListener(this.messageQueueListener);`
+很重要，
 
 
 
