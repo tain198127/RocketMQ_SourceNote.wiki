@@ -67,9 +67,13 @@ resetOffsetByTimestamp
 
 先看看有几个包，有listener，rebalance，store。还好不是很多。我就顺着往下看了
 * consumer包内部
-  AllocateMessageQueueStrategy是用来平衡consumer收到消息的算法接口，典型的strategy模式。具体算法后面会讲到
+  1. AllocateMessageQueueStrategy是用来平衡consumer收到消息的算法接口，典型的strategy模式。具体算法后面会讲到
   
-  DefaultMQPullConsumer 最重要的类，默认消费者。里面封装了DefaultMQPullConsumerImpl 这个对象。注意类默认的消息策略是AllocateMessageQueueAveragely。既然讲到这里了，就顺便说一说DefaultMQPullConsumerImpl 这个对象。
+  2. DefaultMQPullConsumer 最重要的类，默认消费者。里面封装了DefaultMQPullConsumerImpl 这个对象。注意类默认的消息策略是AllocateMessageQueueAveragely。
+  
+  3. DefaultMQPushConsumer 是推送消息的消费者，注意，默认的消息策略也是AllocateMessageQueueAveragely
+
+  4. MessageQueueListener 消息队列发生变化的时候的listener。
 
 这个对象开始阅读的方法是start方法。这个方法中包含了consumer最重要的内容。把这块看懂了，基本上consumer就看懂一半了。
 
