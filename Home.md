@@ -14,3 +14,8 @@ com.alibaba.rocketmq.tools.admin这个包里面的MQAdminExt是个接口？但�
 ### DefaultMQAdminExt
 看文档，这是所有运维方法的汇总，应该是用了faced模式。
 看里面最重要的DefaultMQAdminExtImpl类，这个类是实际干活的苦逼。
+
+1. 这个苦逼的第一个方法是start()。
+启动时如果是CREATE_JUST
+那么会检查系统变量 rocketmq.client.name 如果这个系统变量名称是DEFAULT，代码就会生成一个PID给instancename。
+然后把自己作为一个client注册到MQClientManager中去。可能是为了方便管理吧。也对tools也是一种特殊的客户端。
