@@ -33,3 +33,6 @@ com.alibaba.rocketmq.tools.admin这个包里面的MQAdminExt是个接口？但�
 注意！rocketmq启动的时候，会检测fastjson的版本！
 注意！rocketmq启动的时候，会检测fastjson的版本！
 重要的事情重复三遍
+
+然后是初始化各种命令，参考initCommand 方法。
+典型的command模式！done！
