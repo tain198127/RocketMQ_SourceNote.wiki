@@ -53,9 +53,18 @@ OK，开始。 因为我没有在rocketmq团队中工作过，只好以一个使
 
 3. MQHelper 
 工具类
-就两个方法
 resetOffsetByTimestamp
-resetOffsetByTimestamp
+
+4. 其余不重要的代码略过
+比如QueryResult,Validators,VirtualEnvUtil
+
+
 ### com.alibaba.rocketmq.client.admin
 里面只有一个接口，MQAdminExtInner 这个只有在client中用过的。应该是一个标记型接口。
+
+### consumer
+重点来了，最重要的两个两个包之一。
+先看看有几个包，有listener，rebalance，store。还好不是很多。我就顺着往下看了
+com.alibaba.rocketmq.client.consumer.listener
+里面的ConsumeConcurrentlyContext 这个类
 
